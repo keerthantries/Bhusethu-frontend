@@ -5708,14 +5708,14 @@ h2 em {
   }
 }
 
-/* ---------- Header CTA: deep teal (pairs with trust blue, no gold clash) ---------- */
+/* ---------- Header CTA: trust blue (Design System v1.0) ---------- */
 .header-btn.btn-primary {
-  background: #0b6e5c;
-  color: #fff;
+  background: var(--green);
+  color: var(--white);
 }
 .header-btn.btn-primary:hover {
-  background: #095647;
-  color: #fff;
+  background: var(--green-hover);
+  color: var(--white);
 }
 
 /* ---------- Mobile bottom bar: readable, consistent ---------- */
