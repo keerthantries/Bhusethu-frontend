@@ -87,8 +87,11 @@ function parseRemoveIds(value) {
 router.get('/', async (req, res) => {
   try {
     const token = req.cookies?.[COOKIE_NAME];
+    // Admin-only fields (drafts, counts) must be requested explicitly, so a
+    // logged-in admin browsing the public site does not see drafts there.
+    const wantsAdmin = req.query.admin === '1' || req.query.scope === 'admin';
     let isAdmin = false;
-    if (token) {
+    if (wantsAdmin && token) {
       try {
         jwt.verify(token, process.env.JWT_SECRET);
         isAdmin = true;
