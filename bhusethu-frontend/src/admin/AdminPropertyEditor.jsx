@@ -13,6 +13,40 @@ const PROPERTY_TYPES = [
   'Commercial'
 ]
 
+const PRICE_UNITS = [
+  { value: 'k', label: 'Thousands (K)', suffix: 'K' },
+  { value: 'l', label: 'Lakhs (L)', suffix: 'L' },
+  { value: 'cr', label: 'Crores (Cr)', suffix: 'Cr' }
+]
+const DEFAULT_PRICE_UNIT = 'l'
+
+// Turn a stored display price ("₹1.38 Cr onwards") back into amount + unit.
+function parsePriceText(value) {
+  const text = String(value || '').replace(/,/g, '')
+  const match = text.match(/(\d+(?:\.\d+)?)\s*(crores?|cr|lakhs?|l|thousands?|k)?/i)
+  if (!match) return { amount: '', unit: DEFAULT_PRICE_UNIT }
+  let amount = match[1]
+  let unit = (match[2] || '').toLowerCase()
+  if (unit === 'cr' || unit.startsWith('crore')) unit = 'cr'
+  else if (unit === 'l' || unit.startsWith('lakh')) unit = 'l'
+  else if (unit === 'k' || unit.startsWith('thousand')) unit = 'k'
+  else {
+    const numeric = Number(amount)
+    if (numeric >= 1e7) { unit = 'cr'; amount = String(numeric / 1e7) }
+    else if (numeric >= 1e5) { unit = 'l'; amount = String(numeric / 1e5) }
+    else if (numeric >= 1e3) { unit = 'k'; amount = String(numeric / 1e3) }
+    else unit = DEFAULT_PRICE_UNIT
+  }
+  return { amount, unit }
+}
+
+function formatPrice(amount, unit) {
+  const numeric = Number(amount)
+  if (amount === '' || Number.isNaN(numeric)) return ''
+  const suffix = PRICE_UNITS.find((item) => item.value === unit)?.suffix || 'L'
+  return `₹${String(numeric)} ${suffix}`
+}
+
 export default function AdminPropertyEditor() {
   const { id } = useParams()
   const isNew = !id
@@ -21,6 +55,9 @@ export default function AdminPropertyEditor() {
   const [preview, setPreview] = useState('')
   const [removeImages, setRemoveImages] = useState([])
   const [error, setError] = useState('')
+  const [priceAmount, setPriceAmount] = useState('')
+  const [priceUnit, setPriceUnit] = useState(DEFAULT_PRICE_UNIT)
+  const [description, setDescription] = useState('')
 
   const propertyQuery = useQuery({
     queryKey: ['admin', 'property', id],
@@ -33,6 +70,16 @@ export default function AdminPropertyEditor() {
   useEffect(() => {
     if (property?.images?.[0]?.url) setPreview(property.images[0].url)
   }, [property])
+
+  useEffect(() => {
+    if (!property) return
+    const parsed = parsePriceText(property.price)
+    setPriceAmount(parsed.amount)
+    setPriceUnit(parsed.unit)
+    setDescription(property.description || '')
+  }, [property])
+
+  const priceValue = formatPrice(priceAmount, priceUnit)
 
   const saveMutation = useMutation({
     mutationFn: (body) =>
@@ -137,13 +184,31 @@ export default function AdminPropertyEditor() {
               </div>
               <div className="field">
                 <label htmlFor="property-price">Price</label>
-                <input
-                  id="property-price"
-                  name="price"
-                  type="text"
-                  placeholder="e.g. ₹1.2 Cr onwards"
-                  defaultValue={property?.price || ''}
-                />
+                <div className="admin-price">
+                  <input
+                    id="property-price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    inputMode="decimal"
+                    placeholder="e.g. 1.2"
+                    value={priceAmount}
+                    onChange={(event) => setPriceAmount(event.target.value)}
+                  />
+                  <select
+                    id="property-price-unit"
+                    aria-label="Price unit"
+                    value={priceUnit}
+                    onChange={(event) => setPriceUnit(event.target.value)}
+                  >
+                    {PRICE_UNITS.map((unit) => (
+                      <option key={unit.value} value={unit.value}>
+                        {unit.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <input type="hidden" name="price" value={priceValue} />
               </div>
             </div>
             <div className="admin-form__row">
@@ -176,7 +241,8 @@ export default function AdminPropertyEditor() {
                 name="description"
                 rows="5"
                 placeholder="A short description of the property, its approvals and highlights."
-                defaultValue={property?.description || ''}
+                value={description}
+                onChange={(event) => setDescription(event.target.value)}
               ></textarea>
             </div>
           </section>
@@ -269,6 +335,10 @@ export default function AdminPropertyEditor() {
             </div>
             <h3>{property?.title || 'Property name'}</h3>
             <p>{property?.location || 'Location will appear here'}</p>
+            {priceValue && <p className="admin-preview__price">{priceValue}</p>}
+            <p className="admin-preview__desc">
+              {description || 'The description will appear here, line by line.'}
+            </p>
             <div className="admin-preview__hint">
               <ShieldCheck size={15} strokeWidth={2} aria-hidden="true" />
               Published listings appear on the public properties page and homepage gallery.

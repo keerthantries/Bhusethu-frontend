@@ -34,7 +34,7 @@ export default function AdminProperties() {
   const propertiesQuery = useQuery({
     queryKey: ['admin', 'properties', filters],
     queryFn: ({ signal }) => {
-      const params = new URLSearchParams({ page: String(filters.page), limit: String(PAGE_SIZE) })
+      const params = new URLSearchParams({ page: String(filters.page), limit: String(PAGE_SIZE), admin: '1' })
       if (filters.q) params.set('q', filters.q)
       if (filters.status) params.set('status', filters.status)
       return api.get(`/api/properties?${params.toString()}`, { signal })
@@ -51,6 +51,7 @@ export default function AdminProperties() {
     queryClient.invalidateQueries({ queryKey: ['admin', 'properties'] })
     queryClient.invalidateQueries({ queryKey: ['admin', 'property'] })
     queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] })
+    queryClient.invalidateQueries({ queryKey: ['properties', 'public'] })
   }
 
   const statusMutation = useMutation({

@@ -15,7 +15,7 @@ export default function AdminPage() {
     try {
       const [contactRes, propertyRes] = await Promise.all([
         api.get("/api/contact"),
-        api.get("/api/properties"),
+        api.get("/api/properties?admin=1"),
       ]);
       setContacts(contactRes.data || []);
       setProperties(propertyRes.data || []);

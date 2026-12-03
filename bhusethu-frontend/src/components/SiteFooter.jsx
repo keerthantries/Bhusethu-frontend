@@ -33,7 +33,7 @@ export default function SiteFooter() {
               <a href="tel:+918125291166">+91 81252 91166</a>
               <a href="mailto:support@bhusethu.com">support@bhusethu.com</a>
               <a
-                href="https://maps.app.goo.gl/pH7YzNE9zMnnEYGp6"
+                href="https://maps.app.goo.gl/RPxMxEa4ZzfEtZES6"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: "rgba(245,241,232,.6)" }}
@@ -100,7 +100,7 @@ export default function SiteFooter() {
             <h4>Visit us</h4>
             <p>
               <a
-                href="https://maps.app.goo.gl/pH7YzNE9zMnnEYGp6"
+                href="https://maps.app.goo.gl/RPxMxEa4ZzfEtZES6"
                 target="_blank"
                 rel="noopener noreferrer"
               >

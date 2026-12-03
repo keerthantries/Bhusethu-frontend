@@ -22,7 +22,7 @@ const PAGE_SIZE = 20
 const EMPTY_META = { total: 0, page: 1, limit: PAGE_SIZE, totalPages: 1 }
 const EMPTY_COUNTS = { all: 0 }
 
-const TYPES = {
+export const SERVICE_TYPES = {
   buying_assistance: { label: 'Buying assistance', tone: 'buy', Icon: KeyRound },
   selling_assistance: { label: 'Selling assistance', tone: 'sell', Icon: Megaphone },
   due_diligence: { label: 'Title verification', tone: 'verify', Icon: ShieldCheck },
@@ -34,7 +34,7 @@ const TYPES = {
   other: { label: 'Other enquiry', tone: 'general', Icon: MessageSquare }
 }
 
-const FALLBACK = { label: 'General enquiry', tone: 'general', Icon: MessageSquare }
+export const SERVICE_FALLBACK = { label: 'General enquiry', tone: 'general', Icon: MessageSquare }
 
 // Modal forms pack extra answers into client_message as
 // "[Form title]\nField: value" lines; contact forms send plain text.
@@ -146,7 +146,7 @@ export default function AdminEnquiries() {
       key: item.value,
       label: item.label,
       count: item.count,
-      tone: item.value ? TYPES[item.value]?.tone || 'general' : 'all'
+      tone: item.value ? SERVICE_TYPES[item.value]?.tone || 'general' : 'all'
     }))
   }, [payload.filters])
 
@@ -232,7 +232,7 @@ export default function AdminEnquiries() {
         <>
           <div className="admin-enquiry-list">
             {contacts.map((c) => {
-              const type = TYPES[c.service_type] || FALLBACK
+              const type = SERVICE_TYPES[c.service_type] || SERVICE_FALLBACK
               const { title, fields, note } = parseMessage(c.client_message)
               const Icon = type.Icon
               const badge = title || type.label

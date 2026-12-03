@@ -318,11 +318,9 @@ export default function ContactPage() {
                 </p>
                 <a
                   className="muted-line"
-                  href={
-                    "https://www.google.com/maps/search/?api=1&query=CoWork+Trendz+Capital+Park+Madhapur+Hyderabad"
-                  }
+                  href="https://maps.app.goo.gl/RPxMxEa4ZzfEtZES6"
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                 >
                   Open in Google Maps
                 </a>
@@ -355,7 +353,7 @@ export default function ContactPage() {
             <div className="map-wrap">
               <iframe
                 src={
-                  "https://www.google.com/maps?q=CoWork+Trendz+Capital+Park+Madhapur+Hyderabad&output=embed"
+                  "https://www.google.com/maps?q=17.446968240088676,78.38631959424848+(CoWork+Trendz,+Capital+Park,+Madhapur,+Hyderabad,+Telangana+500081)&z=17&output=embed"
                 }
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

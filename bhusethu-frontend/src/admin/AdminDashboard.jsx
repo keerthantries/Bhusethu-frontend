@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../api'
 import { displayImage } from '../propertyUtils'
+import { SERVICE_TYPES, SERVICE_FALLBACK } from './AdminEnquiries'
 
 const EMPTY_STATS = {
   properties: { total: 0, published: 0, draft: 0 },
@@ -78,7 +79,7 @@ export default function AdminDashboard() {
                     <td>{new Date(c.createdAt).toLocaleDateString()}</td>
                     <td>{c.client_name}</td>
                     <td>{c.client_phone}</td>
-                    <td>{c.service_type || '—'}</td>
+                    <td>{(SERVICE_TYPES[c.service_type] || SERVICE_FALLBACK).label}</td>
                   </tr>
                 ))}
               </tbody>
