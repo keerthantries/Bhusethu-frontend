@@ -32,25 +32,33 @@ export default function SiteFooter() {
             <div className="footer-contact">
               <a href="tel:+918125291166">+91 81252 91166</a>
               <a href="mailto:support@bhusethu.com">support@bhusethu.com</a>
-              <span style={{ color: "rgba(245,241,232,.6)" }}>
+              <a
+                href="https://maps.app.goo.gl/pH7YzNE9zMnnEYGp6"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "rgba(245,241,232,.6)" }}
+              >
                 CoWork Trendz, Capital Park, Madhapur, Hyderabad
-              </span>
+              </a>
             </div>
           </div>
           <nav className="footer-col" aria-label="Explore">
             <h4>Explore</h4>
             <ul>
               <li>
-                <Link to="/properties">Properties</Link>
+                <Link to="/">Home</Link>
               </li>
               <li>
                 <Link to="/services">Services</Link>
               </li>
               <li>
+                <Link to="/properties">Properties</Link>
+              </li>
+              <li>
                 <Link to="/projects">Projects</Link>
               </li>
               <li>
-                <Link to="/about">About us</Link>
+                <Link to="/about">About</Link>
               </li>
               <li>
                 <Link to="/contact">Contact</Link>
@@ -79,6 +87,11 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link to="/services/property-management">
+                  Property management
+                </Link>
+              </li>
+              <li>
                 <Link to="/services/development">Development</Link>
               </li>
             </ul>
@@ -86,11 +99,17 @@ export default function SiteFooter() {
           <div className="footer-col">
             <h4>Visit us</h4>
             <p>
-              CoWork Trendz, Capital Park,
-              <br />
-              Madhapur, Hyderabad,
-              <br />
-              Telangana 500081
+              <a
+                href="https://maps.app.goo.gl/pH7YzNE9zMnnEYGp6"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CoWork Trendz, Capital Park,
+                <br />
+                Madhapur, Hyderabad,
+                <br />
+                Telangana 500081
+              </a>
             </p>
             <div className="footer-hours">
               <div>

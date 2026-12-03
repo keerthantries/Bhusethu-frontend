@@ -1324,7 +1324,21 @@ export default function HomePage() {
                     />
                   </div>
                   <PhoneField id="home-phone" />
-                  <div className="field field--full">
+                  <div className="field">
+                    <label htmlFor="home-email">Email address *</label>
+                    <input
+                      id="home-email"
+                      name="client_email"
+                      type="email"
+                      autoComplete="email"
+                      placeholder="you@example.com"
+                      pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
+                      title="Enter a valid email address"
+                      maxLength="254"
+                      required
+                    />
+                  </div>
+                  <div className="field">
                     <label htmlFor="home-service">How can we help? *</label>
                     <select
                       id="home-service"
@@ -1401,7 +1415,7 @@ export default function HomePage() {
                 <h4>Thank you — we have your enquiry.</h4>
                 <p>
                   A property advisor will be in touch shortly. For anything
-                  urgent, call
+                  urgent, call{" "}
                   <a
                     href="tel:+918125291166"
                     style={{ color: "var(--green)", fontWeight: "600" }}

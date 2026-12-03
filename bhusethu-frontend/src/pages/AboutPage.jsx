@@ -137,7 +137,6 @@ export default function AboutPage() {
                 width="1024"
                 height="1024"
               />
-              <span className="ab-hero__tag">Madhapur, Hyderabad</span>
               <div className="ab-hero__card">
                 <strong>10+</strong>
                 <span>years helping families decide with confidence</span>
@@ -218,15 +217,9 @@ export default function AboutPage() {
 
         <section className="section ab-process-section">
           <div className="container">
-            <div className="ab-head ab-head--row">
-              <div>
-                <span className="eyebrow">How it works</span>
-                <h2>Three steps. No guesswork.</h2>
-              </div>
-              <p>
-                We keep the process simple so you always know where things stand
-                and what happens next.
-              </p>
+            <div className="ab-head">
+              <span className="eyebrow">How it works</span>
+              <h2>Three steps. No guesswork.</h2>
             </div>
             <ol className="ab-process">
               <li>

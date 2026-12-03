@@ -252,14 +252,14 @@ export default function ProjectsPage() {
             <div className="pj-hero__media" aria-hidden="true">
               <figure className="pj-hero__main">
                 <img
-                  src="images/properties/apartment-buildings.png"
+                  src="images/properties/bulding1.jpg"
                   alt=""
                   loading="eager"
                 />
               </figure>
               <figure className="pj-hero__aside">
                 <img
-                  src="images/properties/land-plots.png"
+                  src="images/properties/land.jpg"
                   alt=""
                   loading="lazy"
                 />

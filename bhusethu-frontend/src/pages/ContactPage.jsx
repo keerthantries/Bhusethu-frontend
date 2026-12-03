@@ -308,30 +308,6 @@ export default function ContactPage() {
               <div className="contact-card">
                 <span className="contact-card__icon">
                   <svg aria-hidden="true">
-                    <use href="images/icons.svg#icon-phone" />
-                  </svg>
-                </span>
-                <h3>Call us</h3>
-                <a href="tel:+918125291166">+91 81252 91166</a>
-                <p className="muted-line">Mon – Fri, 10:00 – 18:00</p>
-              </div>
-
-              <div className="contact-card">
-                <span className="contact-card__icon">
-                  <svg aria-hidden="true">
-                    <use href="images/icons.svg#icon-mail" />
-                  </svg>
-                </span>
-                <h3>Email</h3>
-                <a href="mailto:support@bhusethu.com">support@bhusethu.com</a>
-                <p className="muted-line">
-                  For documents, referrals and general enquiries
-                </p>
-              </div>
-
-              <div className="contact-card">
-                <span className="contact-card__icon">
-                  <svg aria-hidden="true">
                     <use href="images/icons.svg#icon-map-pin" />
                   </svg>
                 </span>
