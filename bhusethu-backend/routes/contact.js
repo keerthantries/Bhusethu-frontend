@@ -282,7 +282,10 @@ router.post('/:id/approve', requireAuth, async (req, res) => {
       price,
       location,
       type,
-      description: note || contact.client_message || '',
+      description: (note || contact.client_message || '')
+        .replace(/\[[^\]]*sell a property[^\]]*\]/gi, '')
+        .replace(/^\s*\[[^\]]+\]\s*$/gm, '')
+        .trim(),
       images: contact.images.map((image) => ({ url: image.url, publicId: image.publicId })),
       status: 'draft',
       sourceEnquiry: contact.id
