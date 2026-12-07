@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import EnquiryModal from "../components/EnquiryModal";
-import { displayImage } from "../propertyUtils";
+import { cleanDescription, displayImage, formatLocation } from "../propertyUtils";
 import { api } from "../api";
 
 const FALLBACK_PROPERTY = {
@@ -71,10 +71,6 @@ export default function PropertiesPage() {
     setSort("featured");
   };
 
-  const heroImages = listing
-    .map((p) => (p.images?.[0]?.url ? displayImage(p.images[0].url) : ""))
-    .filter(Boolean)
-    .slice(0, 2);
   return (
     <>
       <a className="skip-link" href="#main">
@@ -216,20 +212,32 @@ export default function PropertiesPage() {
               </dl>
             </div>
 
-            <div
-              className={`plp-hero__media${heroImages.length < 2 ? " plp-hero__media--single" : ""}`}
-              aria-hidden="true"
-            >
-              {heroImages[0] && (
-                <figure className="plp-hero__main">
-                  <img src={heroImages[0]} alt="" loading="eager" />
-                </figure>
-              )}
-              {heroImages[1] && (
-                <figure className="plp-hero__aside">
-                  <img src={heroImages[1]} alt="" loading="lazy" />
-                </figure>
-              )}
+            <div className="plp-hero__panel">
+              <span className="eyebrow">Before it reaches you</span>
+              <h2>Every listing is checked first.</h2>
+              <ul className="plp-hero__checks">
+                <li>
+                  <FileCheck2 size={18} strokeWidth={1.8} aria-hidden="true" />
+                  <div>
+                    <strong>Title &amp; ownership</strong>
+                    <span>Chain of title and encumbrance reviewed.</span>
+                  </div>
+                </li>
+                <li>
+                  <ShieldCheck size={18} strokeWidth={1.8} aria-hidden="true" />
+                  <div>
+                    <strong>Approvals</strong>
+                    <span>Layouts, approvals and records verified.</span>
+                  </div>
+                </li>
+                <li>
+                  <MapPin size={18} strokeWidth={1.8} aria-hidden="true" />
+                  <div>
+                    <strong>Site &amp; access</strong>
+                    <span>Boundaries, terrain and access inspected.</span>
+                  </div>
+                </li>
+              </ul>
               <div className="plp-hero__note">
                 <span className="plp-hero__note-icon">
                   <ShieldCheck size={20} strokeWidth={2} aria-hidden="true" />
@@ -424,10 +432,11 @@ export default function PropertiesPage() {
                       <h3>{property.title}</h3>
                       <p className="plp-card__place">
                         <MapPin size={14} strokeWidth={2} aria-hidden="true" />
-                        {property.location || "Location on request"}
+                        {formatLocation(property.location) || "Location on request"}
                       </p>
                       <p className="plp-card__desc">
-                        {property.description || "Details shared on request."}
+                        {cleanDescription(property.description) ||
+                          "Details shared on request."}
                       </p>
                       <div className="plp-card__foot">
                         <p className="plp-card__price">

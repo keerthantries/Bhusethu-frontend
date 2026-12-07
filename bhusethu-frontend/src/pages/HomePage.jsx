@@ -1395,7 +1395,7 @@ export default function HomePage() {
                 </div>
                 <p className="form-note">
                   By sending this enquiry you agree to be contacted about your
-                  request. We do not share your details with third parties.
+                  request. We do not share your details with third parties.{" "}
                   <Link to="/privacy">Privacy policy</Link>.
                 </p>
               </form>
