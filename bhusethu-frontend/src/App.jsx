@@ -40,6 +40,7 @@ function SiteRuntime() {
         const cap = hero.querySelector('[data-hz-caption]')
         const DELAY = 5000
         let i = 0
+        let paused = false
         hero.style.setProperty('--hz-delay', DELAY + 'ms')
         const show = (n) => {
           slides[i]?.classList.remove('is-on')
@@ -48,11 +49,19 @@ function SiteRuntime() {
           slides[i]?.classList.add('is-on')
           bars[i]?.classList.add('is-on')
           if (cap) cap.textContent = slides[i]?.getAttribute('data-label') || ''
+          window.dispatchEvent(new CustomEvent('hero:slide', { detail: i }))
         }
         bars.forEach((b, n) => {
           b.onclick = () => show(n)
         })
-        scrollTimers.push(setInterval(() => show(i + 1), DELAY))
+        const textZone = hero.querySelector('.hz__texts')
+        textZone?.addEventListener('mouseenter', () => (paused = true))
+        textZone?.addEventListener('mouseleave', () => (paused = false))
+        scrollTimers.push(
+          setInterval(() => {
+            if (!paused) show(i + 1)
+          }, DELAY)
+        )
       }
 
       const hnRoot = document.querySelector('[data-hn]')

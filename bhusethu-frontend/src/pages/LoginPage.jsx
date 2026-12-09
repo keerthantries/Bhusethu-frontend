@@ -92,7 +92,6 @@ export default function LoginPage() {
 
         <div className="auth__foot">
           <Link to="/">← Back to website</Link>
-          <span>Authorised staff only.</span>
         </div>
       </div>
     </main>

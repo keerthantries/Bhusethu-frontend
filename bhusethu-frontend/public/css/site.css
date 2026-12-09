@@ -4285,6 +4285,37 @@ h2 em {
   stroke-linejoin: round;
 }
 
+.hz__texts {
+  display: block;
+}
+.hz__text > * {
+  animation: hzTextIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hz__text > *:nth-child(1) {
+  animation-delay: 0.02s;
+}
+.hz__text > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.hz__text > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.hz__text > *:nth-child(4) {
+  animation-delay: 0.24s;
+}
+@keyframes hzTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
 .hz h1 {
   margin: 1.3rem 0 0;
   font-family: var(--hz-font);
@@ -4700,6 +4731,9 @@ h2 em {
   .hz__slide {
     transition: opacity 0.4s ease;
     transform: none;
+  }
+  .hz__text > * {
+    animation: none;
   }
   .hz__bar.is-on::after {
     animation: none;

@@ -571,9 +571,59 @@ function EnquiryModal({ type, onClose }) {
   );
 }
 
+const heroSlides = [
+  {
+    src: "https://res.cloudinary.com/doqbjnliq/image/upload/v1794393112/Gemini_Generated_Image_nm7gj0nm7gj0nm7g_tvn1nl.png",
+    alt: "Bhusethu property advisory",
+    label: "Property advisory",
+    badge: "Flats & Apartments · Hyderabad",
+    headline: ["Verify Property", "Before You Purchase."],
+    subhead: "Trusted residential advisory.",
+    description:
+      "Verified apartments, clear titles and transparent deals from shortlist to registration.",
+  },
+  {
+    src: "https://res.cloudinary.com/doqbjnliq/image/upload/v1794393112/Gemini_Generated_Image_lre5uplre5uplre5_meele4.png",
+    alt: "Bhusethu legal verification",
+    label: "Legal verification",
+    badge: "Kokapet · Tellapur · Shamshabad",
+    headline: ["Find the Right Plot", "For Your Needs."],
+    subhead: "Premier plots in Hyderabad.",
+    description:
+      "Verified plots in growth corridors, with titles, approvals and site checks done before you invest.",
+  },
+  {
+    src: "https://res.cloudinary.com/doqbjnliq/image/upload/v1794393112/Gemini_Generated_Image_v02aftv02aftv02a_lspozv.png",
+    alt: "Bhusethu land due diligence",
+    label: "Land due diligence",
+    badge: "Legal to Development",
+    headline: ["Your Complete Property", "Partner in Hyderabad."],
+    subhead: "End-to-end property services.",
+    description:
+      "Title checks, buying, disputes, selling, management and development — all under one roof.",
+  },
+  {
+    src: "https://res.cloudinary.com/doqbjnliq/image/upload/v1794393112/Gemini_Generated_Image_ybwvm7ybwvm7ybwv_cls4i3.png",
+    alt: "Bhusethu title checks",
+    label: "Title checks",
+    badge: "Agricultural Land · Telangana & Andhra Pradesh",
+    headline: ["Secure Farmland", "With a Clear Title."],
+    subhead: "Independent agricultural advisory.",
+    description:
+      "Survey, ownership, encumbrance and revenue records checked before you buy.",
+  },
+];
+
 export default function HomePage() {
   const [modal, setModal] = useState(null); // 'buy' | 'sell' | 'legal' | null
   const [activeProperty, setActiveProperty] = useState(null);
+  const [heroIndex, setHeroIndex] = useState(0);
+
+  useEffect(() => {
+    const onSlide = (e) => setHeroIndex(e.detail || 0);
+    window.addEventListener("hero:slide", onSlide);
+    return () => window.removeEventListener("hero:slide", onSlide);
+  }, []);
 
   const { data: liveProperties = [] } = useQuery({
     queryKey: ["properties", "public"],
@@ -842,26 +892,31 @@ export default function HomePage() {
         <section className="hz" aria-labelledby="hero-title">
           <div className="hz__grid">
             <div className="hz__copy">
-              <p className="hz__tag">
-                <i>
-                  <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <path d="M4 10.5l4 4 8-9" />
-                  </svg>
-                </i>
-                Telangana & Andhra Pradesh
-              </p>
+              <div className="hz__texts">
+                <div className="hz__text is-on" key={heroIndex}>
+                  <p className="hz__tag">
+                    <i>
+                      <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M4 10.5l4 4 8-9" />
+                      </svg>
+                    </i>
+                    {heroSlides[heroIndex].badge}
+                  </p>
 
-              <h1 id="hero-title">
-                <span>Verify Property</span>
-                <span className="hz__blue">Before You Purchase.</span>
-              </h1>
+                  <h1 id="hero-title">
+                    <span>{heroSlides[heroIndex].headline[0]}</span>
+                    <span className="hz__blue">
+                      {heroSlides[heroIndex].headline[1]}
+                    </span>
+                  </h1>
 
-              <p className="hz__sub">Independent Legal & Property Advisory.</p>
+                  <p className="hz__sub">{heroSlides[heroIndex].subhead}</p>
 
-              <p className="hz__lead">
-                Ownership verification, title checks, encumbrance verification
-                and property advisory across Telangana & Andhra Pradesh.
-              </p>
+                  <p className="hz__lead">
+                    {heroSlides[heroIndex].description}
+                  </p>
+                </div>
+              </div>
 
               <div className="hz__actions">
                 <Link className="hz__btn hz__btn--solid" to="/contact">
@@ -902,39 +957,18 @@ export default function HomePage() {
                   data-hz-slides=""
                   data-hero-slides=""
                 >
-                  <img
-                    className="hz__slide is-on"
-                    src="https://res.cloudinary.com/doqbjnliq/image/upload/v1794393112/Gemini_Generated_Image_nm7gj0nm7gj0nm7g_tvn1nl.png"
-                    alt="Bhusethu property advisory"
-                    data-label="Property advisory"
-                    width="1024"
-                    height="1024"
-                    fetchPriority="high"
-                  />
-                  <img
-                    className="hz__slide"
-                    src="https://res.cloudinary.com/doqbjnliq/image/upload/v1794393112/Gemini_Generated_Image_lre5uplre5uplre5_meele4.png"
-                    alt="Bhusethu legal verification"
-                    data-label="Legal verification"
-                    width="1024"
-                    height="1024"
-                  />
-                  <img
-                    className="hz__slide"
-                    src="https://res.cloudinary.com/doqbjnliq/image/upload/v1794393112/Gemini_Generated_Image_v02aftv02aftv02a_lspozv.png"
-                    alt="Bhusethu land due diligence"
-                    data-label="Land due diligence"
-                    width="1024"
-                    height="1024"
-                  />
-                  <img
-                    className="hz__slide"
-                    src="https://res.cloudinary.com/doqbjnliq/image/upload/v1794393112/Gemini_Generated_Image_ybwvm7ybwvm7ybwv_cls4i3.png"
-                    alt="Bhusethu title checks"
-                    data-label="Title checks"
-                    width="1024"
-                    height="1024"
-                  />
+                  {heroSlides.map((slide, n) => (
+                    <img
+                      className={`hz__slide${n === 0 ? " is-on" : ""}`}
+                      key={slide.src}
+                      src={slide.src}
+                      alt={slide.alt}
+                      data-label={slide.label}
+                      width="1024"
+                      height="1024"
+                      fetchPriority={n === 0 ? "high" : undefined}
+                    />
+                  ))}
                 </div>
 
                 <div
