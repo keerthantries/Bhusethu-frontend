@@ -98,6 +98,15 @@ function SiteRuntime() {
   }, [location.pathname, location.search])
 
   useEffect(() => {
+    if (typeof window.gtag !== 'function') return
+    window.gtag('event', 'page_view', {
+      page_path: location.pathname + location.search,
+      page_location: window.location.href,
+      page_title: document.title,
+    })
+  }, [location.pathname, location.search])
+
+  useEffect(() => {
     if (!location.hash) return
     const scrollToHash = () => {
       const target = document.querySelector(location.hash)
