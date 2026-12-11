@@ -271,9 +271,6 @@ router.post('/:id/approve', requireAuth, async (req, res) => {
       }
       return res.status(409).json({ success: false, error: 'A property draft already exists for this enquiry' });
     }
-    if (!contact.images?.length) {
-      return res.status(400).json({ success: false, error: 'This enquiry has no property photos to publish' });
-    }
 
     const { details, note } = parseSellMessage(contact.client_message || '');
     const body = req.body || {};
@@ -302,7 +299,7 @@ router.post('/:id/approve', requireAuth, async (req, res) => {
         .replace(/\[[^\]]*sell a property[^\]]*\]/gi, '')
         .replace(/^\s*\[[^\]]+\]\s*$/gm, '')
         .trim(),
-      images: contact.images.map((image) => ({ url: image.url, publicId: image.publicId })),
+      images: (contact.images || []).map((image) => ({ url: image.url, publicId: image.publicId })),
       status: 'draft',
       sourceEnquiry: contact.id
     });
