@@ -10,7 +10,8 @@ import {
   deleteProperty,
   findReferencedAssets,
   findPropertyBySourceEnquiry,
-  updateContact
+  updateContact,
+  getContact
 } from '../store.js';
 import { requireAuth, COOKIE_NAME } from '../middleware/auth.js';
 import { parseListQuery, cleanText, cleanMultiline } from '../utils/query.js';
@@ -145,7 +146,24 @@ router.get('/:id', requireAuth, async (req, res) => {
   try {
     const property = await getProperty(req.params.id);
     if (!property) return res.status(404).json({ success: false, error: 'Property not found' });
-    res.json({ success: true, data: property });
+    let customerExpectations = null;
+    if (property.sourceEnquiry) {
+      const enquiry = await getContact(property.sourceEnquiry);
+      if (enquiry) {
+        customerExpectations = {
+          clientName: enquiry.client_name || '',
+          clientPhone: enquiry.client_phone || '',
+          clientEmail: enquiry.client_email || '',
+          message: enquiry.client_message || '',
+          documents: enquiry.documents || [],
+          submittedAt: enquiry.createdAt || null
+        };
+      }
+    }
+    res.json({
+      success: true,
+      data: customerExpectations ? { ...property, customerExpectations } : property
+    });
   } catch (err) {
     sendError(res, err);
   }

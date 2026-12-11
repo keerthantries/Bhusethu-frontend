@@ -210,13 +210,13 @@ router.post(
         return res.status(400).json({ success: false, error: 'Unknown enquiry type' });
       }
 
-      const turnstileOk = await verifyTurnstile(
+      /* const turnstileOk = await verifyTurnstile(
         req.body['cf-turnstile-response'],
         req.ip
       );
       if (!turnstileOk) {
         return res.status(400).json({ success: false, error: 'Verification failed. Please refresh and try again.' });
-      }
+      } */
 
       const imageFiles = req.files?.images || [];
       const documentFiles = req.files?.documents || [];
@@ -298,7 +298,7 @@ router.post('/:id/approve', requireAuth, async (req, res) => {
       price,
       location,
       type,
-      description: (note || contact.client_message || '')
+      description: (note || '')
         .replace(/\[[^\]]*sell a property[^\]]*\]/gi, '')
         .replace(/^\s*\[[^\]]+\]\s*$/gm, '')
         .trim(),
