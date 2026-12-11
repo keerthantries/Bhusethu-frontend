@@ -2,7 +2,7 @@ import { api } from "./api";
 
 export async function fetchProperties() {
   const res = await api.get("/api/properties");
-  return res.data || [];
+  return (res.data || []).filter((p) => p.status !== "draft");
 }
 
 export function displayImage(url) {

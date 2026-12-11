@@ -52,7 +52,7 @@ export default function PropertiesPage() {
   const { data: properties = [], isError } = useQuery({
     queryKey: ["properties", "public", params],
     queryFn: ({ signal }) => api.get("/api/properties", { params, signal }),
-    select: (res) => res.data || [],
+    select: (res) => (res.data || []).filter((p) => p.status !== "draft"),
     placeholderData: keepPreviousData,
     staleTime: 60_000,
   });

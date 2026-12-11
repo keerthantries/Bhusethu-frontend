@@ -633,7 +633,8 @@ export default function HomePage() {
   const { data: liveProperties = [] } = useQuery({
     queryKey: ["properties", "public"],
     queryFn: ({ signal }) => api.get("/api/properties", { signal }),
-    select: (res) => (res.data || []).map(toCard),
+    select: (res) =>
+      (res.data || []).filter((p) => p.status !== "draft").map(toCard),
     staleTime: 60_000,
   });
 
