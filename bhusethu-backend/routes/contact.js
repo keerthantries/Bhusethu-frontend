@@ -194,6 +194,9 @@ router.post(
       if (client_name.length < 2) {
         return res.status(400).json({ success: false, error: 'Please enter your full name' });
       }
+      if (/\d/.test(client_name)) {
+        return res.status(400).json({ success: false, error: 'Name cannot contain numbers' });
+      }
       if (!isPhone(client_phone)) {
         return res.status(400).json({ success: false, error: 'Please enter a valid phone number' });
       }
