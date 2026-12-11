@@ -256,6 +256,11 @@ export default function EnquiryModal({ type, property, onClose }) {
                   name="client_name"
                   type="text"
                   autoComplete="name"
+                  pattern="[^0-9]+"
+                  title="Name cannot contain numbers"
+                  onInput={(e) => {
+                    e.target.value = e.target.value.replace(/\d+/g, "");
+                  }}
                   required
                 />
               </div>

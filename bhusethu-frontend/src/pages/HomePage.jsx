@@ -467,6 +467,11 @@ function EnquiryModal({ type, onClose }) {
                   name="client_name"
                   type="text"
                   autoComplete="name"
+                  pattern="[^0-9]+"
+                  title="Name cannot contain numbers"
+                  onInput={(e) => {
+                    e.target.value = e.target.value.replace(/\d+/g, "");
+                  }}
                   required
                 />
               </div>
@@ -1354,6 +1359,11 @@ export default function HomePage() {
                       type="text"
                       autoComplete="name"
                       placeholder="Your name"
+                      pattern="[^0-9]+"
+                      title="Name cannot contain numbers"
+                      onInput={(e) => {
+                        e.target.value = e.target.value.replace(/\d+/g, "");
+                      }}
                       required
                     />
                   </div>

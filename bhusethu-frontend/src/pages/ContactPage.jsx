@@ -174,6 +174,11 @@ export default function ContactPage() {
                       type="text"
                       autoComplete="name"
                       placeholder="Your name"
+                      pattern="[^0-9]+"
+                      title="Name cannot contain numbers"
+                      onInput={(e) => {
+                        e.target.value = e.target.value.replace(/\d+/g, "");
+                      }}
                       required
                     />
                   </div>
