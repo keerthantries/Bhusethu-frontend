@@ -276,10 +276,20 @@ router.post('/:id/approve', requireAuth, async (req, res) => {
     }
 
     const { details, note } = parseSellMessage(contact.client_message || '');
-    const type = details['property type'] || '';
-    const location = details['location'] || details['preferred area'] || '';
-    const price = details['expected price'] || details['budget'] || '';
+    const body = req.body || {};
+    const customName =
+      cleanText(body.title, 200) ||
+      details['property name'] ||
+      details['property title'] ||
+      details['title'] ||
+      '';
+    const type = cleanText(body.type, 80) || details['property type'] || '';
+    const location =
+      cleanText(body.location, 160) || details['location'] || details['preferred area'] || '';
+    const price =
+      cleanText(body.price, 80) || details['expected price'] || details['budget'] || '';
     const title =
+      customName ||
       [type, location && `in ${location}`].filter(Boolean).join(' ') ||
       `Property from ${contact.client_name}`;
 
