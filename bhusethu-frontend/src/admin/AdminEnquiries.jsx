@@ -372,7 +372,6 @@ export default function AdminEnquiries() {
                     <span className="admin-enquiry__form">via {type.label}</span>
                     <div className="admin-enquiry__actions">
                       {c.service_type === 'selling_assistance' &&
-                        c.images?.length > 0 &&
                         (c.property_id ? (
                           <span className="admin-enquiry__done">Draft property created</span>
                         ) : (
