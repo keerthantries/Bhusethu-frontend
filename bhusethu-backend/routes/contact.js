@@ -203,6 +203,9 @@ router.post(
       if (!isEmail(client_email)) {
         return res.status(400).json({ success: false, error: 'Please enter a valid email address' });
       }
+      if (client_email.length > 30) {
+        return res.status(400).json({ success: false, error: 'Email address must be 30 characters or less' });
+      }
       if (service_type && !CONTACT_TYPES.includes(service_type)) {
         return res.status(400).json({ success: false, error: 'Unknown enquiry type' });
       }
