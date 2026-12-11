@@ -54,7 +54,7 @@ export default function LoginPage() {
               placeholder="admin@bhusethu.com"
               pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
               title="Enter a valid email address"
-              maxLength="254"
+              maxLength="30"
               required
             />
           </div>
