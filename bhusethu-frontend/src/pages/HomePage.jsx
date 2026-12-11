@@ -6,6 +6,7 @@ import { Building2, HandCoins, Scale } from "lucide-react";
 import ServicesSection from "../components/ServicesSection";
 import PropertyEnquiryModal from "../components/EnquiryModal";
 import PhoneField from "../components/PhoneField";
+import ExpectedPricePicker from "../components/ExpectedPricePicker";
 import bhusethuLogo from "../assets/images/bhusethu_logo.png";
 import { api, API_BASE } from "../api";
 import { toCard } from "../propertyUtils";
@@ -29,6 +30,11 @@ const SERVICE_FORMS = {
     sub: "Three quick choices and we will shortlist verified options.",
     service: "buying_assistance",
     fields: [
+      {
+        name: "Property name",
+        required: true,
+        placeholder: "e.g. Green Valley 3 BHK or 200 sq yd plot",
+      },
       {
         name: "Property type",
         type: "choice",
@@ -62,6 +68,11 @@ const SERVICE_FORMS = {
     uploads: true,
     fields: [
       {
+        name: "Property name",
+        required: true,
+        placeholder: "e.g. Green Valley 3 BHK or 200 sq yd plot",
+      },
+      {
         name: "Property type",
         type: "choice",
         options: PROPERTY_TYPES,
@@ -75,14 +86,7 @@ const SERVICE_FORMS = {
       },
       {
         name: "Expected price",
-        type: "choice",
-        options: [
-          "Under ₹50 L",
-          "₹50 L – ₹1 Cr",
-          "₹1 Cr – ₹2 Cr",
-          "Above ₹2 Cr",
-          "Not sure yet",
-        ],
+        type: "price_slider",
         required: true,
       },
     ],
@@ -500,6 +504,15 @@ function EnquiryModal({ type, onClose }) {
                     </fieldset>
                   );
                 }
+                if (f.type === "price_slider") {
+                  return (
+                    <ExpectedPricePicker
+                      key={f.name}
+                      name={f.name}
+                      required={!!f.required}
+                    />
+                  );
+                }
                 if (f.type === "checkbox") {
                   return (
                     <label className="check modal__full" key={f.name}>
@@ -517,9 +530,20 @@ function EnquiryModal({ type, onClose }) {
                 return (
                   <div className="field modal__full" key={f.name}>
                     <label htmlFor={id}>
-                      {f.name} <span className="optional">(optional)</span>
+                      {f.name}{" "}
+                      {f.required ? (
+                        "*"
+                      ) : (
+                        <span className="optional">(optional)</span>
+                      )}
                     </label>
-                    <input id={id} name={f.name} type="text" />
+                    <input
+                      id={id}
+                      name={f.name}
+                      type="text"
+                      placeholder={f.placeholder || ""}
+                      required={!!f.required}
+                    />
                   </div>
                 );
               })}
@@ -638,10 +662,10 @@ export default function HomePage() {
     staleTime: 60_000,
   });
 
-  const displayProperties =
-    liveProperties.length > 0 ? liveProperties : FEATURED_PROPERTIES;
-  const galleryCount =
-    displayProperties.length <= 6 ? displayProperties.length : "many";
+  const displayProperties = (
+    liveProperties.length > 0 ? liveProperties : FEATURED_PROPERTIES
+  ).slice(0, 6);
+  const galleryCount = displayProperties.length;
   const closeModal = () => setModal(null);
   return (
     <>

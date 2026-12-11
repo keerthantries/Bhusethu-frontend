@@ -62,6 +62,7 @@ export default function AdminEnquiries() {
   const [filters, setFilters] = useState({ page: 1, q: '', type: '' })
   const [actionError, setActionError] = useState('')
   const [notice, setNotice] = useState('')
+  const [draftTarget, setDraftTarget] = useState(null)
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -104,15 +105,18 @@ export default function AdminEnquiries() {
   })
 
   const approveMutation = useMutation({
-    mutationFn: (contact) => api.post(`/api/contact/${contact.id}/approve`),
-    onSuccess: (json, contact) => {
+    mutationFn: ({ contact, data }) => api.post(`/api/contact/${contact.id}/approve`, data),
+    onSuccess: (_json, { contact }) => {
+      setDraftTarget(null)
       setNotice(
-        `Draft property created for ${contact.client_name}. Edit the details and publish it in Properties.`
+        `Draft property created for ${contact.client_name}. Review or publish it in Properties.`
       )
       invalidateLists()
+      queryClient.invalidateQueries({ queryKey: ['admin', 'properties'] })
     },
     onError: (err) => {
       if (err.status === 409) {
+        setDraftTarget(null)
         setNotice('A draft property already exists for this enquiry.')
         invalidateLists()
       } else {
@@ -127,7 +131,7 @@ export default function AdminEnquiries() {
     deleteMutation.error?.message ||
     (approveMutation.error?.status === 409 ? '' : approveMutation.error?.message) ||
     ''
-  const approving = approveMutation.isPending ? approveMutation.variables?.id : ''
+  const approving = approveMutation.isPending ? approveMutation.variables?.contact?.id : ''
 
   const handleDelete = (contact) => {
     if (!window.confirm(`Delete enquiry from "${contact.client_name}"?`)) return
@@ -135,10 +139,46 @@ export default function AdminEnquiries() {
     deleteMutation.mutate(contact)
   }
 
-  const approveAsProperty = (contact) => {
+  const openApproveModal = (contact, fields) => {
+    const map = {}
+    fields.forEach((f) => {
+      map[f.label.toLowerCase()] = f.value
+    })
+    const rawPrice = map['expected price'] || map['budget'] || ''
     setActionError('')
     setNotice('')
-    approveMutation.mutate(contact)
+    setDraftTarget({
+      contact,
+      title: map['property name'] || map['property title'] || '',
+      price: /not sure/i.test(rawPrice) ? '' : rawPrice,
+      location: map['location'] || map['preferred area'] || '',
+      type: map['property type'] || ''
+    })
+  }
+
+  const submitApprove = (e) => {
+    e.preventDefault()
+    if (!draftTarget) return
+    const title = draftTarget.title.trim()
+    const price = draftTarget.price.trim()
+    if (title.length < 2) {
+      setActionError('Please enter a definitive property name.')
+      return
+    }
+    if (!price || /not sure/i.test(price)) {
+      setActionError('Please enter a definitive price (e.g. ₹1.2 Cr or ₹85 L).')
+      return
+    }
+    setActionError('')
+    approveMutation.mutate({
+      contact: draftTarget.contact,
+      data: {
+        title,
+        price,
+        location: draftTarget.location.trim(),
+        type: draftTarget.type.trim()
+      }
+    })
   }
 
   const filtersUi = useMemo(() => {
@@ -339,7 +379,7 @@ export default function AdminEnquiries() {
                           <button
                             type="button"
                             className="admin-approve"
-                            onClick={() => approveAsProperty(c)}
+                            onClick={() => openApproveModal(c, fields)}
                             disabled={approving === c.id}
                           >
                             {approving === c.id ? 'Creating draft…' : 'Create draft property'}
@@ -362,6 +402,96 @@ export default function AdminEnquiries() {
             onPage={(page) => setFilters((current) => ({ ...current, page }))}
           />
         </>
+      )}
+
+      {draftTarget && (
+        <div
+          className="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="approve-modal-title"
+          onMouseDown={(e) => e.target === e.currentTarget && setDraftTarget(null)}
+        >
+          <div className="modal__box">
+            <button
+              className="modal__close"
+              type="button"
+              aria-label="Close"
+              onClick={() => setDraftTarget(null)}
+            >
+              ×
+            </button>
+            <span className="modal__eyebrow">Confirm draft details</span>
+            <h3 id="approve-modal-title">Send to properties</h3>
+            <p className="modal__sub">
+              Confirm the definitive property name and price before saving as a draft.
+            </p>
+            <form onSubmit={submitApprove}>
+              <div className="modal__grid">
+                <div className="field modal__full">
+                  <label htmlFor="ap-title">Property name *</label>
+                  <input
+                    id="ap-title"
+                    type="text"
+                    value={draftTarget.title}
+                    onChange={(e) =>
+                      setDraftTarget((cur) => ({ ...cur, title: e.target.value }))
+                    }
+                    placeholder="e.g. Tridasa Rise 3 BHK"
+                    required
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="ap-price">Definitive price *</label>
+                  <input
+                    id="ap-price"
+                    type="text"
+                    value={draftTarget.price}
+                    onChange={(e) =>
+                      setDraftTarget((cur) => ({ ...cur, price: e.target.value }))
+                    }
+                    placeholder="e.g. ₹1.2 Cr"
+                    required
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="ap-location">Location</label>
+                  <input
+                    id="ap-location"
+                    type="text"
+                    value={draftTarget.location}
+                    onChange={(e) =>
+                      setDraftTarget((cur) => ({ ...cur, location: e.target.value }))
+                    }
+                  />
+                </div>
+                <div className="field modal__full">
+                  <label htmlFor="ap-type">Property type</label>
+                  <input
+                    id="ap-type"
+                    type="text"
+                    value={draftTarget.type}
+                    onChange={(e) =>
+                      setDraftTarget((cur) => ({ ...cur, type: e.target.value }))
+                    }
+                  />
+                </div>
+              </div>
+              {actionError && (
+                <p className="form-alert" role="alert">
+                  {actionError}
+                </p>
+              )}
+              <button
+                className="btn btn-primary btn-block"
+                type="submit"
+                disabled={approveMutation.isPending}
+              >
+                {approveMutation.isPending ? 'Saving draft…' : 'Confirm & save draft'}
+              </button>
+            </form>
+          </div>
+        </div>
       )}
     </>
   )

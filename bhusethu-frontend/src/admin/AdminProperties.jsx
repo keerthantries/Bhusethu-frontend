@@ -89,6 +89,17 @@ export default function AdminProperties() {
   }
 
   const toggleStatus = (property) => {
+    if (
+      property.status === 'draft' &&
+      (!property.title?.trim() ||
+        !property.price?.trim() ||
+        /not sure|under |above |–/i.test(property.price))
+    ) {
+      setActionError(
+        `Confirm a definitive property name and price in Edit before publishing "${property.title || 'this draft'}".`
+      )
+      return
+    }
     setActionError('')
     statusMutation.mutate({
       id: property.id,

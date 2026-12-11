@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api, API_BASE } from "../api";
 import PhoneField from "./PhoneField";
+import ExpectedPricePicker from "./ExpectedPricePicker";
 
 const FORM_URL = `${API_BASE}/api/contact`;
 const TURNSTILE_KEY = "0x4AAAAAAB_JtYwMFieSAtdO";
@@ -19,6 +20,11 @@ const SERVICE_FORMS = {
     sub: "Three quick choices and we will shortlist verified options.",
     service: "buying_assistance",
     fields: [
+      {
+        name: "Property name",
+        required: true,
+        placeholder: "e.g. Green Valley 3 BHK or 200 sq yd plot",
+      },
       {
         name: "Property type",
         type: "choice",
@@ -52,6 +58,11 @@ const SERVICE_FORMS = {
     uploads: true,
     fields: [
       {
+        name: "Property name",
+        required: true,
+        placeholder: "e.g. Green Valley 3 BHK or 200 sq yd plot",
+      },
+      {
         name: "Property type",
         type: "choice",
         options: PROPERTY_TYPES,
@@ -65,14 +76,7 @@ const SERVICE_FORMS = {
       },
       {
         name: "Expected price",
-        type: "choice",
-        options: [
-          "Under ₹50 L",
-          "₹50 L – ₹1 Cr",
-          "₹1 Cr – ₹2 Cr",
-          "Above ₹2 Cr",
-          "Not sure yet",
-        ],
+        type: "price_slider",
         required: true,
       },
     ],
@@ -120,7 +124,12 @@ export default function EnquiryModal({ type, property, onClose }) {
         title: "Enquire about this property",
         sub: "Share your name and phone number. An advisor will call you back.",
         service: "property_enquiry",
-        fields: [],
+        fields: [
+          {
+            name: "Message",
+            placeholder: "Preferred call/visit time or any question",
+          },
+        ],
         property,
       }
     : SERVICE_FORMS[type];
@@ -223,6 +232,9 @@ export default function EnquiryModal({ type, property, onClose }) {
         </button>
         {status === "done" ? (
           <div className="modal__done">
+            <span className="modal__done-icon" aria-hidden="true">
+              ✓
+            </span>
             <h3 id="modal-title">Thank you — we have your enquiry.</h3>
             <p>
               A property advisor will call you shortly. For anything urgent,
@@ -239,14 +251,24 @@ export default function EnquiryModal({ type, property, onClose }) {
             <p className="modal__sub">{cfg.sub}</p>
             <div className="modal__grid">
               {cfg.property && (
-                <div className="field modal__full">
-                  <label htmlFor="m-property">Property</label>
-                  <input
-                    id="m-property"
-                    type="text"
-                    value={cfg.property.title || ""}
-                    readOnly
-                  />
+                <div className="modal__property-card modal__full">
+                  {cfg.property.image && (
+                    <img
+                      src={cfg.property.image}
+                      alt={cfg.property.title || "Property"}
+                    />
+                  )}
+                  <div className="modal__property-info">
+                    <strong>{cfg.property.title}</strong>
+                    {cfg.property.location && (
+                      <span>{cfg.property.location}</span>
+                    )}
+                  </div>
+                  {cfg.property.price && (
+                    <span className="modal__property-price">
+                      {cfg.property.price}
+                    </span>
+                  )}
                 </div>
               )}
               <div className="field">
@@ -289,6 +311,15 @@ export default function EnquiryModal({ type, property, onClose }) {
                     </fieldset>
                   );
                 }
+                if (f.type === "price_slider") {
+                  return (
+                    <ExpectedPricePicker
+                      key={f.name}
+                      name={f.name}
+                      required={!!f.required}
+                    />
+                  );
+                }
                 if (f.type === "checkbox") {
                   return (
                     <label className="check modal__full" key={f.name}>
@@ -306,9 +337,20 @@ export default function EnquiryModal({ type, property, onClose }) {
                 return (
                   <div className="field modal__full" key={f.name}>
                     <label htmlFor={id}>
-                      {f.name} <span className="optional">(optional)</span>
+                      {f.name}{" "}
+                      {f.required ? (
+                        "*"
+                      ) : (
+                        <span className="optional">(optional)</span>
+                      )}
                     </label>
-                    <input id={id} name={f.name} type="text" />
+                    <input
+                      id={id}
+                      name={f.name}
+                      type="text"
+                      placeholder={f.placeholder || ""}
+                      required={!!f.required}
+                    />
                   </div>
                 );
               })}
