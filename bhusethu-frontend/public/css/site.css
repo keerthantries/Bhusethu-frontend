@@ -11103,3 +11103,8 @@ h2 em {
 .hz__slide:nth-child(3) {
   clip-path: none;
 }
+.admin-expectations {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}

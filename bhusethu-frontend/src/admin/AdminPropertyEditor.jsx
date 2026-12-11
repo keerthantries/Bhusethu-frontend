@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, ImagePlus, ShieldCheck } from 'lucide-react'
@@ -118,6 +118,21 @@ export default function AdminPropertyEditor() {
       list.includes(publicId) ? list.filter((item) => item !== publicId) : [...list, publicId]
     )
   }
+
+  const expectations = property?.customerExpectations
+  const parsedExpectations = useMemo(() => {
+    if (!expectations?.message) return { fields: [], note: '' }
+    const fields = []
+    const notes = []
+    expectations.message.split(/\r?\n/).forEach((line) => {
+      const trimmed = line.trim()
+      if (!trimmed || trimmed.startsWith('[')) return
+      const pair = trimmed.match(/^([A-Za-z][^:]{0,38}):\s*(.+)$/)
+      if (pair) fields.push({ label: pair[1].trim(), value: pair[2].trim() })
+      else notes.push(trimmed)
+    })
+    return { fields, note: notes.join('\n') }
+  }, [expectations?.message])
 
   if (!isNew && propertyQuery.isPending) {
     return <div className="admin-inline-loading">Loading property…</div>
@@ -346,6 +361,50 @@ export default function AdminPropertyEditor() {
           </div>
         </aside>
       </div>
+
+      {expectations && (
+        <section className="admin-card admin-expectations" aria-labelledby="expectations-heading">
+          <div className="admin-fieldset__head">
+            <h2 id="expectations-heading">Customer expectations</h2>
+            <p>
+              Original details submitted by{' '}
+              <strong>{expectations.clientName || 'the seller'}</strong>
+              {expectations.clientPhone ? ` (${expectations.clientPhone})` : ''}
+              {expectations.clientEmail ? ` · ${expectations.clientEmail}` : ''}.
+            </p>
+          </div>
+
+          {parsedExpectations.fields.length > 0 && (
+            <dl className="admin-enquiry__details">
+              {parsedExpectations.fields.map((field) => (
+                <div key={field.label}>
+                  <dt>{field.label}</dt>
+                  <dd>{field.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {parsedExpectations.note && (
+            <p className="admin-enquiry__message">{parsedExpectations.note}</p>
+          )}
+
+          {expectations.documents?.length > 0 && (
+            <div className="admin-enquiry__attach">
+              <span className="admin-enquiry__attach-label">Ownership documents</span>
+              <ul className="admin-enquiry__docs">
+                {expectations.documents.map((doc) => (
+                  <li key={doc.publicId || doc.url}>
+                    <a href={doc.url} target="_blank" rel="noreferrer">
+                      {doc.name || 'Document'}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
     </>
   )
 }

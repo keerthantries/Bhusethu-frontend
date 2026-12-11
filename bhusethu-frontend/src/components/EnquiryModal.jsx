@@ -139,7 +139,7 @@ export default function EnquiryModal({ type, property, onClose }) {
     const onKey = (e) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
-    let wid;
+    /* let wid;
     if (window.turnstile) {
       try {
         wid = window.turnstile.render("#modal-turnstile", {
@@ -148,19 +148,17 @@ export default function EnquiryModal({ type, property, onClose }) {
           size: "flexible",
         });
       } catch (e) {
-        /* noop */
       }
-    }
+    } */
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
-      if (wid && window.turnstile) {
+      /* if (wid && window.turnstile) {
         try {
           window.turnstile.remove(wid);
         } catch (e) {
-          /* noop */
         }
-      }
+      } */
     };
   }, [onClose]);
 
@@ -373,7 +371,7 @@ export default function EnquiryModal({ type, property, onClose }) {
                 </>
               )}
             </div>
-            <div id="modal-turnstile"></div>
+            {/* <div id="modal-turnstile"></div> */}
             {status === "error" && (
               <p className="modal__err" role="alert">
                 Could not send. Please try again or call +91 81252 91166.

@@ -243,12 +243,12 @@ export default function ContactPage() {
                     ></textarea>
                   </div>
                 </div>
-                <div
+                {/* <div
                   className="cf-turnstile"
                   data-sitekey="0x4AAAAAAB_JtYwMFieSAtdO"
                   data-theme="light"
                   data-size="flexible"
-                ></div>
+                ></div> */}
                 <div
                   className="form-alert"
                   data-form-alert=""
